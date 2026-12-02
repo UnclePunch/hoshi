@@ -10,7 +10,10 @@ SECTIONS
   AOBJ_ClearFlags = 0x803FB1AC;
   atan = 0x803BC94C;
   atan2 = 0x803BD3C8;
-  cosf = 0x803bccd0;
+  acosf = 0x803b9a0c;
+  cosf = 0x8041fc98;
+  sinf = 0x804200f4;
+  sqrtf = 0x803bd490;
   AudioHeap_SetAllocAndFree = 0x804479d4;
   AudioEmitter_Alloc = 0x8005d864;
   AudioEmitter_Free = 0x8005e08c;
@@ -202,6 +205,7 @@ SECTIONS
   HSD_VICopyXFBASync = 0x804112b4;
   HSD_LObjGetLightMaskDiffuse = 0x803fdb14;
   HSD_LightGroupLoad = 0x80057468;
+  hsdChangeClass = 0x80420d5c;
   JObj_Alloc = 0x8040C774;
   JObj_AddAnim = 0x80409340;
   JObj_AddAnimAll = 0x80409480;
@@ -292,6 +296,7 @@ SECTIONS
   OSDisableInterrupts = 0x803D70A8;
   OSEnableInterrupts = 0x803D70BC;
   OSRestoreInterrupts = 0x803D70D0;
+  OSTicksToCalendarTime = 0x803db790;
   OSGetTick = 0x803DB530;
   OSGetTime = 0x803DB518;
   OSReport = 0x803D4CE8;
@@ -324,6 +329,9 @@ SECTIONS
   PSMTXIdentity = 0x803D13FC;
   PSMTXConcat = 0x803D145C;
   PSMTXMultVec = 0x803d1dec;
+  PSMTXTranspose = 0x803d1528;
+  PSMTXMultVecSR = 0x803d1e40;
+  PSMTXQuat = 0x803d19d4;
   Scene_GetCurrentMajor = 0x8000AEA8;
   Scene_GetCurrentMinor = 0x8000AECC;
   Scene_SetNextMajor = 0x800082A0;
@@ -417,6 +425,7 @@ SECTIONS
   StadiumSelect_DestroyKicon = 0x80164318;
   MnRadar_GetPlyViewOffset = 0x801602f0;
   SelIcon_GetCKind = 0x8000b9bc;
+  ColAnim_InitArray = 0x8006ada4;
   Gm_GetMenuData = 0x801311E0;
   Gm_GetGameData = 0x80006C14;
   Gm_GetRandomItem = 0x800EB7E4;

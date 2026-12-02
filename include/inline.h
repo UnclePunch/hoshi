@@ -299,7 +299,7 @@ static inline void null()
     return;
 }
 
-static void C_QUATMtx(Vec4 *r, Mtx m)
+static void C_QUATMtx(Quaternion *r, Mtx m)
 {
     /*---------------------------------------------------------------------------*
    Name:         QUATMtx

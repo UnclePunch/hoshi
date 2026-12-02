@@ -50,7 +50,7 @@ struct Vec3
     float Z;
 };
 
-struct Vec4
+struct Quaternion
 {
     float X;
     float Y;

@@ -257,7 +257,7 @@ struct TOBJ
     u32 id;                           // GXTexMapID
     u32 src;                          // GXTexGenSrc 0x10
     u32 mtxid;                        // 0x14
-    Vec4 rotate;                      // 0x18
+    Quaternion rotate;                      // 0x18
     Vec3 scale;                       // 0x28
     Vec3 translate;                   // 0x34
     u32 wrap_s;                       // 0x40 GXTexWrapMode
@@ -500,7 +500,7 @@ struct JOBJ
     //     DOBJ* dobj;
     //     HSD_Spline* spline;
     // } u;
-    Vec4 rot;       // 0x1C 0x20 0x24 0x28
+    Quaternion rot;       // 0x1C 0x20 0x24 0x28
     Vec3 scale;     // 0x2C
     Vec3 trans;     // 0x38
     Mtx rotMtx;     // 0x44

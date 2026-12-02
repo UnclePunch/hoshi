@@ -8,7 +8,7 @@
 // Basic Data Structs
 typedef struct Vec2 Vec2;
 typedef struct Vec3 Vec3;
-typedef struct Vec4 Vec4;
+typedef struct Quaternion Quaternion;
 
 // OS
 typedef struct OSInfo OSInfo;
@@ -169,11 +169,6 @@ typedef struct itData itData;
 typedef struct itCommonAttr itCommonAttr;
 typedef struct itHit itHit;
 typedef struct ItHurt ItHurt;
-typedef struct ItDynamics ItDynamics;
-typedef struct ItDynamicBoneset ItDynamicBoneset;
-
-// Boneset
-typedef struct DynamicBoneset DynamicBoneset;
 
 // Rider
 typedef struct RiderData RiderData;

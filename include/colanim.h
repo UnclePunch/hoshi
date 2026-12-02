@@ -58,6 +58,7 @@ struct ColorAnim
                                     // 0xac
 };
 
+void ColAnim_InitArray(ColorAnim *col_anim);
 void ColAnim_Apply(ColorAnim *col, void *colanim_data, int colanim_index, int r6);
 void ColAnim_Disable(ColorAnim *col);
 

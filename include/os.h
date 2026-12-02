@@ -759,7 +759,10 @@ void VECSubtract(Vec3 *a, Vec3 *b, Vec3 *a_b);
 void PSMTXIdentity(Mtx *dest);
 void PSMTXCopy(Mtx *src, Mtx *dest);
 void PSMTXConcat(Mtx *a, Mtx *b, Mtx *ab);
-void PSMTXMultVec(Mtx m, Vec3 *src, Vec3 *dst);
+void PSMTXMultVec(Mtx *m, Vec3 *src, Vec3 *dst);
+void PSMTXTranspose(Mtx *mtx, Mtx *o);
+void PSMTXMultVecSR(Mtx *mtx, Vec3 *, Vec3 *);
+void PSMTXQuat(Mtx *mtx, Quaternion *q);
 void VECMultAndAdd(Vec3 *a, Vec3 *b);
 float VECDotProduct(Vec3 *a, Vec3 *b);
 void VECCrossProduct(Vec3 *a, Vec3 *b, Vec3 *axb);
@@ -767,13 +770,13 @@ float Vec2_Normalize(Vec2 *v);
 float Vec3_Normalize(Vec3 *v);
 void Vec2_Add(Vec2 *a, Vec2 *b);
 Vec3 *Vec3_CrossDirection(Vec3 *a, Vec3 *b, Vec3 *axb);
-// void MTXQuat(Mtx *m, Vec4 *dest);           // quat to matrix
-void HSD_MkRotationMtx(Mtx *dest, Vec4 *v); // quat to rot matrix
+// void MTXQuat(Mtx *m, Quaternion *dest);           // quat to matrix
+void HSD_MkRotationMtx(Mtx *dest, Quaternion *v); // quat to rot matrix
 void HSD_MtxGetScale(Mtx *m, Vec3 *dest);
 void HSD_MtxGetRotation(Mtx *m, Vec3 *dest);
 void HSD_MtxGetTranslate(Mtx *m, Vec3 *dest);
 void HSD_MtxSRT(Mtx *m, Vec3 *scale, Vec3 *rot, Vec3 *trans, int unk);
-void MatToQuat(Mtx *m, Vec4 *dest); // matrix to quat
+void MatToQuat(Mtx *m, Quaternion *dest); // matrix to quat
 float sqrtf(float num);
 void MTXRotRad(Mtx m, char axis, f32 rad);
 float Vec2_CalculateAngle(Vec2 *a, Vec2 *b);

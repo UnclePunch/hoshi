@@ -228,6 +228,23 @@ typedef struct RiderFunc
     int (*get_adjusted_state_index)(RiderData *, int unk_anim_idx);     // 0x3c
 } RiderFunc;
 
+typedef struct RiderBone
+{
+    JOBJ *joint;          // 0x0
+    JOBJ *joint2;         // 0x4, used for interpolation
+    int is_dynamic : 1;   // 0x8, 0x80
+    int is_active : 1;    // 0x8, 0x40
+    int x8_20 : 1;        // 0x8, 0x20, related to it being a runtime bone? is checked at 8006f544
+    int is_unk : 1;       // 0x8, 0x10, function 80074ee8 sets this flag on TransN, XRotN, YRotN, ThrowN
+    int is_unk_2 : 1;     // 0x8, 0x08, function 80074ee8 sets this flag on TransN, Extra
+    int no_anim : 1;      // 0x8, 0x04, will not animate the bone when set
+    int x8_03FFFFFF : 26; // 0x8, unk
+    int depth : 8;        // 0xC, 0xFF000000, number of parents to get to root
+    int dobj_start : 7;   // 0xC, 0x00FE0000, first dobj belonging to this joint. (most every dobj belongs to joint 0, so this is usually equal to the total number of dobjs for subsequent joints)
+    int xC_0001 : 1;      // 0xC, 0x00010000
+    int xC_0000FFFF : 16; // 0xC, 0x0000FFFF, unk
+} RiderBone;
+
 typedef struct RiderDesc
 {
     RiderKind kind;                 // 0x00
@@ -292,7 +309,7 @@ typedef struct RiderData
     int x2a4;                             // 0x2a4
     int x2a8;                             // 0x2a8
     int x2ac;                             // 0x2ac
-    int x2b0;                             // 0x2b0
+    RiderBone *bones;                     // 0x2b0, array of these
     int x2b4;                             // 0x2b4
     int x2b8;                             // 0x2b8
     int x2bc;                             // 0x2bc

@@ -470,6 +470,9 @@ SECTIONS
   HUD_UpdateElement = 0x8011503C;
   HUD_CreateTimeUp = 0x80114178;
   HUD_CreateFinish = 0x801142fc;
+  HUD_CreatePlyDamageP = 0x80010fac;
+  HUD_CreatePlyDamageE = 0x80010fd8;
+  HUD_CreateDamageP = 0x8012a640;
   CityHUD_CreateStatChart = 0x80128BB8;
   CityHUD_CreateStatBar = 0x80129154;
   Character_GetDesc = 0x8000B9DC;

@@ -3,6 +3,7 @@
 
 #include "structs.h"
 #include "datatypes.h"
+#include "camera.h"
 #include "gx.h"
 
 // JObj Flags
@@ -855,8 +856,8 @@ void CObj_UpdateAll();
 void CObj_RenderGXLinks(GOBJ *cam_gobj, int render_mode);
 void CObj_EndCurrent();
 void CObj_SetOrtho(COBJ *cobj, float top, float bottom, float left, float right);
-void CObj_SetViewport(COBJ *cobj, float left, float right, float top, float bottom);
-void CObj_SetScissor(COBJ *cobj, u16 left, u16 right, u16 top, u16 bottom);
+void CObj_SetViewport(COBJ *cobj, CamScissor *viewport);
+void CObj_SetScissor(COBJ *cobj, CamScissor *scissor);
 void CObj_SetEyePosition(COBJ *cobj, Vec3 *eye_pos);
 void COBJ_GetEyePosition(COBJ *cobj, Vec3 *eye_pos);
 void CObj_SetInterest(COBJ *cobj, Vec3 *pos);

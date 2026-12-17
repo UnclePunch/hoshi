@@ -3,6 +3,7 @@
 
 #include "datatypes.h"
 #include "obj.h"
+#include "rider.h"
 
 typedef enum HUDKind
 {
@@ -16,6 +17,7 @@ typedef enum HUDKind
     HUDKIND_HUDCAM = 19,
     HUDKIND_ITEMINDICATOR = 25,
     HUDKIND_PLYHUDPOS = 35,
+    HUDKIND_INFMAPBASE4,
     HUDKIND_CITYPAUSE = 65,
     HUDKIND_CITYSTATBG = 66,
     HUDKIND_CITYSTATBAR = 67,
@@ -128,6 +130,13 @@ typedef struct HUDElementData // created by 80114e24
             int ply;                // 0x20
             Vec3 ply_offset[2];    // 0x24
         } city_pause;
+        struct
+        {   
+            Vec3 start_pos;         // 0x14
+            Vec3 end_pos;           // 0x20
+            JOBJ *start_j;          // 0x2c
+            JOBJ *end_j;            // 0x30
+        } inf_map_base_4;
     };
 } HUDElementData;
 
@@ -170,6 +179,10 @@ GOBJ *HUD_CreatePlyElement(int ply, JOBJDesc *j);
 GOBJ *HUD_CreateMiscElement(JOBJ *desc, int p_link, int gx_link, int gx_pri);
 GOBJ *HUD_CreateTimeUp(int ply);
 GOBJ *HUD_CreateFinish(int ply);
+
+void HUD_CreatePlyDamageP(int ply, RiderKind kind, int color_idx);
+void HUD_CreatePlyDamageE(int ply, int enemy_kind);
+void HUD_CreateDamageP(int ply, int view_idx, int is_enemy, int frame_idx);
 
 void HUD_GXLink(GOBJ *g, int pass);
 void HUD_AddElementData(GOBJ *g, HUDKind kind, int ply, int ply2);

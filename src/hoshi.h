@@ -66,7 +66,7 @@ void Mods_LoadFile_Callback(int r3, int *is_loaded);
 void *Mods_LoadFile(int entrynum);
 void Mods_LoadGlobal(int entrynum);
 void Mods_LoadVS(int entrynum);
-GlobalMod *Mods_GetFromName(char *name);
+GlobalMod *Mods_GetFromName(char *name, int *out_index);
 
 void Mods_SetDefaultSaveData();
 void Mod_SetDefaultSaveData(GlobalMod *mod);

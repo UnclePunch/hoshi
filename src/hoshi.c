@@ -561,13 +561,17 @@ void Mods_LoadGlobal(int entrynum)
     stc_modloader_data->mod_num++;
 }
 
-GlobalMod *Mods_GetFromName(char *name)
+GlobalMod *Mods_GetFromName(char *name, int *out_index)
 {
     // each mod
     for (int mod_idx = 0; mod_idx < stc_modloader_data->mod_num; mod_idx++)
     {
         if (strcmp(stc_modloader_data->mods[mod_idx].desc->name, name) == 0)
+        {
+            if (out_index)
+                *out_index = mod_idx;
             return &stc_modloader_data->mods[mod_idx];
+        }
     }
 
     return 0;

@@ -698,18 +698,23 @@ void _Hoshi_RestoreModSave(u8 *save, int num)
 {
     int cur_offset = 0;
 
+    // keep a mapping of which mods we 
+    u8 *local_mod_map = HSD_MemAlloc(sizeof(u8) * stc_modloader_data->mod_num);
+    memset(local_mod_map, 0, sizeof(u8) * stc_modloader_data->mod_num);
+
     // each mod save
     for (int i = 0; i < num; i++)
     {
         ModSaveBackup *mod_backup = (ModSaveBackup *)&save[cur_offset];
-        GlobalMod *mod = Mods_GetFromName(mod_backup->name);
         
-        int save_size = mod_backup->save.menu_num * sizeof(MenuSave) + mod_backup->save.user_size;
-
-        cur_offset += sizeof(ModSaveBackup) + save_size;
-        
+        int mod_idx; 
+        GlobalMod *mod = Mods_GetFromName(mod_backup->name, &mod_idx);
+                
         if (!mod)
-            continue; // warn about this?
+        {
+            OSReport("mod \"%s\" not present\n");
+            assert("mod_save");
+        }
         
         // each menu option in the mod save
         MenuSave *menu_save = (MenuSave *)mod_backup->save.data;
@@ -731,8 +736,25 @@ void _Hoshi_RestoreModSave(u8 *save, int num)
 
         if (mod_backup->version.major <= mod->desc->version.major)
             memcpy(mod->save.user_data, &mod_backup->save.data[mod_backup->save.menu_num * sizeof(MenuSave)], mod_backup->save.user_size);
-            
+           
+        // set mod as restored
+        local_mod_map[mod_idx] = 1;
+
+        int save_size = mod_backup->save.menu_num * sizeof(MenuSave) + mod_backup->save.user_size;
+        cur_offset += sizeof(ModSaveBackup) + save_size;
     }
+
+    // check if we restored data for all local game-play affecting mods
+    for (int i = 0; i < stc_modloader_data->mod_num; i++)
+    {
+        if (stc_modloader_data->mods[i].desc->affects_gameplay && local_mod_map[i] == 0)
+        {
+            OSReport("No data restored for local mod %s!\n", stc_modloader_data->mods[i].desc->name);
+            assert("mod_save");
+        }
+    }
+
+    HSD_Free(local_mod_map);
 
     Mod_CopyAllFromSave();
 }

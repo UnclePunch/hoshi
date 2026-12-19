@@ -427,8 +427,8 @@ typedef enum GXTexFilter
 
 typedef enum GXColorSrc
 {
-    Register,
-    Vertex
+    GX_SRC_REG,
+    GX_SRC_VTX
 } GXColorSrc;
 
 typedef enum GXGamma
@@ -573,6 +573,17 @@ typedef enum GXAnisotropy
     GX_MAX_ANISOTROPY,
 } GXAnisotropy;
 
+typedef enum GXTexOffset
+{
+    GX_TO_ZERO,
+    GX_TO_SIXTEENTH,
+    GX_TO_EIGHTH,
+    GX_TO_FOURTH,
+    GX_TO_HALF,
+    GX_TO_ONE,
+    GX_MAX_TEXOFFSET,
+} GXTexOffset;
+
 struct VIUnknown
 {
     u8 x0[0x1400];
@@ -594,17 +605,20 @@ struct VIUnknown
 static volatile GXPipe *gx_pipe = (GXPipe *)0xCC008000;
 static VIUnknown *_p = (VIUnknown *)0x804c0980;
 
+void GXSetPointSize(u8 size, GXTexOffset tex_offsets);
 void GXProject(float mx, float my, float mz, Mtx *mtx, float* p, float* vp,  float* sx, float* sy, float* sz);
 void GXSetProjection(Mtx44 *mtx, GXProjectionType type);
 void GXSetColor(GXColor *color);
 void GXSetZMode(GXBool compare_enable, GXCompare func, GXBool update_enable);
 void GXSetLineWidth(u8 width, int tex_offsets);
 void GXBegin(GXPrimitive type, GXVtxFmt vtxfmt, u16 nverts);
+void GXCallDisplayList(void *list, u32 nbytes);
 void GXEnd();
 void GXPixModeSync();
 void GXInitTexObj(GXTexObj *obj, void *image_ptr, u16 width, u16 height, GXTexFmt format, GXTexWrapMode wrap_s, GXTexWrapMode wrap_t, GXBool mipmap);
 void GXInitTexObjLOD(GXTexObj* obj, GXTexFilter min_filt, GXTexFilter mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, GXBool bias_clamp, GXBool do_edge_lod, GXAnisotropy max_aniso);
 void GXLoadTexObj(GXTexObj *obj, GXTexMapID id);
+void GXLoadTexMtxImm(f32 mtxPtr[][4], u32 id, GXTexMtxType type);
 void GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx, GXBool normalize, u32 postmtx);
 void GXInvalidateTexAll();
 void GXInvalidateVtxCache();
@@ -625,6 +639,7 @@ void GXSetNumTexGens(u8 nTexGens);
 void GX_blr(int, int);
 void GXSetNumTevStages(u8 stages);
 void GXSetNumIndStages(u8 stages);
+void GXSetTevDirect(GXTevStageID stage);
 void GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXChannelID color);
 void GXSetTevColor(GXTevRegID id, GXColor *color);
 void GXSetTevColorIn(GXTevStageID stage, GXTevColorArg a, GXTevColorArg b, GXTevColorArg c, GXTevColorArg d);
@@ -640,8 +655,9 @@ void GXSetCullMode(GXCullMode cull_mode);
 void GXClearVtxDesc();
 void GXSetVtxAttrFmt(GXVtxFmt vtxfmt, GXAttribute attribute, GXComponentContents contents, GXComponentType type, u8 fracBits);
 void GXSetVtxDesc(GXAttribute attribute, GXAttributeType type);
-void GXLoadPosMtxImm(Mtx *, GXPosNormMtx);
+void GXLoadPosMtxImm(Mtx , GXPosNormMtx);
 void GXSetCurrentMtx(GXPosNormMtx);
+void GXEnableTexOffsets(GXTexCoordID  coord, GXBool line_enable, GXBool point_enable);
 u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, GXBool mipmap, u8 max_lod);
 void GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx, GXBool normalize, u32 postmtx);
 void GXSetViewport(f32 xOrig, f32 yOrig, f32 wd, f32 ht, f32 nearZ, f32 farZ);

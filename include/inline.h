@@ -636,7 +636,7 @@ static float Math_Vec2Angle(Vec2 *a, Vec2 *b)
     return angle;
 }
 
-static void C_MTXRotAxisRad(Mtx *m, Vec3 *axis, f32 rad)
+static void C_MTXRotAxisRad(Mtx m, Vec3 *axis, f32 rad)
 {
     Vec3 vN;
     f32 s, c;          // sinTheta, cosTheta
@@ -658,20 +658,20 @@ static void C_MTXRotAxisRad(Mtx *m, Vec3 *axis, f32 rad)
     ySq = y * y;
     zSq = z * z;
 
-    (*m)[0][0] = (t * xSq) + (c);
-    (*m)[0][1] = (t * x * y) - (s * z);
-    (*m)[0][2] = (t * x * z) + (s * y);
-    (*m)[0][3] = 0.0f;
+    m[0][0] = (t * xSq) + (c);
+    m[0][1] = (t * x * y) - (s * z);
+    m[0][2] = (t * x * z) + (s * y);
+    m[0][3] = 0.0f;
 
-    (*m)[1][0] = (t * x * y) + (s * z);
-    (*m)[1][1] = (t * ySq) + (c);
-    (*m)[1][2] = (t * y * z) - (s * x);
-    (*m)[1][3] = 0.0f;
+    m[1][0] = (t * x * y) + (s * z);
+    m[1][1] = (t * ySq) + (c);
+    m[1][2] = (t * y * z) - (s * x);
+    m[1][3] = 0.0f;
 
-    (*m)[2][0] = (t * x * z) - (s * y);
-    (*m)[2][1] = (t * y * z) + (s * x);
-    (*m)[2][2] = (t * zSq) + (c);
-    (*m)[2][3] = 0.0f;
+    m[2][0] = (t * x * z) - (s * y);
+    m[2][1] = (t * y * z) + (s * x);
+    m[2][2] = (t * zSq) + (c);
+    m[2][3] = 0.0f;
 }
 
 static void UpdateParentTrspBits(JOBJ* jobj, JOBJ* child)
@@ -837,7 +837,7 @@ static TextCanvas *Text_GetCanvasFromIndex(int sis_idx, int idx)
 static void GX_DrawLine(Vec3 *start, Vec3 *end, u8 width, GXColor *color)
 {
     HSD_StateInitDirect(GX_VTXFMT0, 2);
-    GXLoadPosMtxImm(&COBJ_GetCurrent()->view_mtx, GX_PNMTX0);
+    GXLoadPosMtxImm(COBJ_GetCurrent()->view_mtx, GX_PNMTX0);
     GXSetLineWidth(width, 5);
     GXBegin(GX_LINES, GX_VTXFMT0, 2);
 
@@ -860,11 +860,11 @@ static void GX_DrawRect(Vec3 *bl, Vec3 *tr, GXColor *color)
     GXSetNumTexGens(0);
 
     GXSetNumChans(1);
-    GXSetChanCtrl(GX_COLOR0, GX_DISABLE, Vertex, Vertex, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanCtrl(GX_COLOR0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_DISABLE);
     GXSetCullMode(GX_CULL_NONE);
 
-    GXLoadPosMtxImm(&COBJ_GetCurrent()->view_mtx, GX_PNMTX0);
+    GXLoadPosMtxImm(COBJ_GetCurrent()->view_mtx, GX_PNMTX0);
 
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
 
@@ -929,8 +929,8 @@ static void GX_DrawBox(Vec3 *center, Vec3 *size, GXColor *color)
     GXSetChanCtrl(
         GX_COLOR0A0,
         GX_ENABLE,
-        Register,
-        Register,
+        GX_SRC_REG,
+        GX_SRC_REG,
         GX_LIGHT_NULL,
         GX_DF_CLAMP,
         GX_AF_NONE
@@ -939,7 +939,7 @@ static void GX_DrawBox(Vec3 *center, Vec3 *size, GXColor *color)
 
     GXSetCullMode(GX_CULL_NONE);
 
-    GXLoadPosMtxImm(&COBJ_GetCurrent()->view_mtx, GX_PNMTX0);
+    GXLoadPosMtxImm(COBJ_GetCurrent()->view_mtx, GX_PNMTX0);
 
     GXBegin(GX_QUADS, GX_VTXFMT0, 24);
 

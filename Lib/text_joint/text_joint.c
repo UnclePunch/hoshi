@@ -77,7 +77,7 @@ Text *TextJoint_Create(JOBJ *j, int child_idx, int canvas_idx, char *string, int
         // scale aspect with joint
         Vec3 j_scale;
         JObj_SetupMtxSub(attach_jobj);
-        HSD_MtxGetScale(&attach_jobj->rotMtx, &j_scale);
+        HSD_MtxGetScale(attach_jobj->rotMtx, &j_scale);
 
         text->aspect = (Vec2){width / j_scale.X, height / j_scale.Y};
     }
@@ -163,14 +163,14 @@ void TextJoint_GX(GOBJ *g, int pass)
 
     // use jobj matrix
     Mtx backup_mtx;
-    PSMTXCopy(&c->view_mtx, &backup_mtx);
-    PSMTXConcat(&c->view_mtx, &j->rotMtx, &c->view_mtx);
+    PSMTXCopy(c->view_mtx, backup_mtx);
+    PSMTXConcat(c->view_mtx, j->rotMtx, c->view_mtx);
 
     // render text
     Text_GX(g, pass);
 
     // restore cobj mtx
-    PSMTXCopy(&backup_mtx, &c->view_mtx);
+    PSMTXCopy(backup_mtx, c->view_mtx);
 
     if (TJ_DEBUGWIDTH)
     {
@@ -180,8 +180,8 @@ void TextJoint_GX(GOBJ *g, int pass)
             width = t->aspect.X;
 
         Vec3 scale, trans;
-        HSD_MtxGetTranslate(&j->rotMtx, &trans);
-        HSD_MtxGetScale(&j->rotMtx, &scale);
+        HSD_MtxGetTranslate(j->rotMtx, &trans);
+        HSD_MtxGetScale(j->rotMtx, &scale);
 
         Vec3 start, end;
         start = (Vec3){trans.X + (t->trans.X * scale.X), trans.Y, trans.Z};

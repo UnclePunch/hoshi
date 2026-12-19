@@ -12,6 +12,7 @@ SECTIONS
   atan2 = 0x803BD3C8;
   acosf = 0x803b9a0c;
   cosf = 0x8041fc98;
+  floor = 0x803bcda4;
   sinf = 0x804200f4;
   sqrtf = 0x803bd490;
   AudioHeap_SetAllocAndFree = 0x804479d4;
@@ -137,6 +138,7 @@ SECTIONS
   LObj_GX = 0x8042A22C;
   GXPixModeSync = 0x803CBE9C;
   GXProject = 0x803d03f4;
+  GXSetPointSize = 0x803cc474;
   GXSetProjection = 0x803d0568;
   GXSetDrawDone = 0x803cbdb8;
   GXWaitDrawDone = 0x803CBE50;
@@ -147,6 +149,7 @@ SECTIONS
   GXSetZCompLoc = 0x803cf900;
   GXSetLineWidth = 0x803CC42C;
   GXBegin = 0x803CC2B4;
+  GXCallDisplayList = 0x803d0384;
   GXSetVtxDesc = 0x803CA184;
   GXClearVtxDesc = 0x803CAC04;
   GXSetVtxAttrFmt = 0x803CAC3C;
@@ -161,6 +164,7 @@ SECTIONS
   GXSetCullMode = 0x803CC518;
   GXSetAlphaCompare = 0x803CF05C;
   GXSetAlphaUpdate = 0x803cf8a0;
+  GXSetTevDirect = 0x803cea1c;
   GXSetTevOrder = 0x803CF134;
   GXSetTevColor = 0x803CED38;
   GXSetTevColorIn = 0x803CEBE0;
@@ -172,10 +176,12 @@ SECTIONS
   GXInitTexObj = 0x803cd7d4;
   GXInitTexObjLOD = 0x803cda90;
   GXLoadTexObj = 0x803cdde4;
+  GXLoadTexMtxImm = 0x803d0814;
   GXSetTexCoordGen2 = 0x803cb738;
   GXSetCopyClear = 0x8033d8a0;
   GXCopyDisp = 0x803ccc78;
   GXCopyTex = 0x8033dcbc;
+  GXEnableTexOffsets = 0x803cc4bc;
   GXSetTexCopySrc = 0x8033d4c8;
   GXSetTexCopyDst = 0x8033d5cc;
   GXSetScissor = 0x803d0a28;
@@ -330,6 +336,7 @@ SECTIONS
   PSMTXConcat = 0x803D145C;
   PSMTXMultVec = 0x803d1dec;
   PSMTXTranspose = 0x803d1528;
+  PSMTXScale = 0x803d19ac;
   PSMTXMultVecSR = 0x803d1e40;
   PSMTXQuat = 0x803d19d4;
   Scene_GetCurrentMajor = 0x8000AEA8;

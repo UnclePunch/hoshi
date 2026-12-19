@@ -764,14 +764,14 @@ void OptionText_GX(GOBJ *g, int pass)
 
     // use jobj matrix
     Mtx backup_mtx;
-    PSMTXCopy(&c->view_mtx, &backup_mtx);
-    PSMTXConcat(&c->view_mtx, &j->rotMtx, &c->view_mtx);
+    PSMTXCopy(c->view_mtx, backup_mtx);
+    PSMTXConcat(c->view_mtx, j->rotMtx, c->view_mtx);
 
     // render text
     Text_GX(g, pass);
 
     // restore cobj mtx
-    PSMTXCopy(&backup_mtx, &c->view_mtx);
+    PSMTXCopy(backup_mtx, c->view_mtx);
 }
 void Cursor_Think(GOBJ *g)
 {
@@ -784,8 +784,8 @@ void Cursor_Think(GOBJ *g)
     {
         JOBJ *oj = sel_op->value[0].j;
         JObj_SetupMtxSub(oj);
-        HSD_MtxGetRotation(&oj->rotMtx, (Vec3 *)&cursor_j->rot);
-        HSD_MtxGetTranslate(&oj->rotMtx, &cursor_j->trans);
+        HSD_MtxGetRotation(oj->rotMtx, (Vec3 *)&cursor_j->rot);
+        HSD_MtxGetTranslate(oj->rotMtx, &cursor_j->trans);
     }
     else
         cursor_j->trans.Y = 100;

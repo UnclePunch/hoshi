@@ -323,7 +323,7 @@ typedef struct {
 static HSD_IDTable *stc_hsd_default_table = (HSD_IDTable *)0x804C23EC;
 static HSD_VI *stc_HSD_VI = (HSD_VI *)0x8046b0f0;
 static HSD_Update *stc_hsd_update = (HSD_Update *)0x80479d58;
-static int **stc_rng_seed = (int **)0x805dcd38;
+static int **stc_rand_seed_ptr = (int **)0x805dcd38;
 static HSD_Pad *stc_engine_pads = (HSD_Pad *)0x8058b634;
 static u64 *stc_pause_plink_blacklists = (u64 *)0x80494f68; // array of u64 bitfields defining which gobj p_links should run for the corresponding PauseKind
 static HSD_PadQueueInfo *stc_hsd_padqueue = (HSD_PadQueueInfo *)0x8058b080;

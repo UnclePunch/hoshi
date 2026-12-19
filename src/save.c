@@ -712,7 +712,7 @@ void _Hoshi_RestoreModSave(u8 *save, int num)
                 
         if (!mod)
         {
-            OSReport("mod \"%s\" not present\n");
+            OSReport("mod \"%s\" not present\n", mod_backup->name);
             assert("mod_save");
         }
         

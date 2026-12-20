@@ -268,6 +268,7 @@ typedef struct RiderData
     u8 color_idx;                         // 0xa
     u8 xb;                                // 0xb
     MachineKind starting_machine_idx : 8; // 0xc
+    int xc : 24;                          // 0xd
     u8 x10;                               // 0x10
     int x14;                              // 0x14
     rdDataKirby *rdDataKirby;             // 0x18
@@ -288,7 +289,6 @@ typedef struct RiderData
     int x54;                              // 0x54
     int x58;                              // 0x58
     ColorAnim colanim[3];                 // 0x5c
-    int x25c;                             // 0x25c
     int x260;                             // 0x260
     int x264;                             // 0x264
     int x268;                             // 0x268

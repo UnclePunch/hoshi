@@ -220,5 +220,6 @@ typedef struct PreloadEntry PreloadEntry;
 typedef struct PreloadLookup PreloadLookup;
 typedef struct PreloadAllocData PreloadAllocData;
 typedef struct PreloadTable PreloadTable;
+typedef struct PreloadFields PreloadFields;
 
 #endif

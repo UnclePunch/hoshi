@@ -687,7 +687,8 @@ typedef struct GameData // 805359d8
     MajorKind major_cur : 8;         // 0x7d4
     MajorKind major_pending : 8;     // 0x7d5
     u8 request_major_exit;           // 0x7d6
-    int x7d8;                        // 0x7d8
+    MinorKind minor_cur : 8;         // 0x7d7
+    MinorKind minor_pending : 8;     // 0x7d8
     int x7dc;                        // 0x7dc
     HSD_Update update;               // 0x7e0
     int x828;                        // 0x828

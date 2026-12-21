@@ -62,7 +62,9 @@ struct MenuDesc
     u16 option_num;
     OptionDesc *options[];
 };
-#pragma pack(push, 1) // Align to 1-byte boundaries
+
+// Align to 1-byte boundaries
+#pragma pack(push, 1)
 typedef struct MenuSave
 {
     u16 hash;

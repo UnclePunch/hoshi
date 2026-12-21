@@ -139,7 +139,7 @@ struct PreloadEntryDesc //
 
 struct PreloadEntry // scene changes wait for asyncronous disc reads to finish if they are logged as a PreloadEntry!
 {
-    PreloadEntryLoadState load_state : 8; // 0x0, 0 = none, 1 = queued, 2 = loading, 3 = loaded, 4 = persistently loaded (IfAll, etc)
+    PreloadEntryLoadState load_state : 8; // 0x0,
     PreloadFileKind file_kind : 8;        // 0x1, PreloadFileKind, alters the initialization behavior when the file is accessed with Preload_GetArchive/Preload_GetArchiveByEntrynum.its the value @ 0x0 in the tables relocated at m-ex injection 800186a8. 0 is used by special allocs (wont actually load anything, will auto mark as loaded), 2 is used by fighter files and ifall/itco/lbrb. 3 is used by efcodata and efmndata. 4 is used by stage files
     PreloadHeapKind heap_kind : 8;        // 0x2, PreloadHeapKind
     PreloadEntryInitKind init_kind : 8;   // 0x3, 0, do not init archive, 1 = init archive when accessed with Preload_GetArchive/Preload_GetArchiveByEntrynum. 0 = fighter anims/special allocs (dont initialize), 1 = fighter files/itco/ifall/efco/efmn (queued for initialization), 2 = lbrb/ifall/stage (initialized)
@@ -155,6 +155,16 @@ struct PreloadEntry // scene changes wait for asyncronous disc reads to finish i
     int x24;                              // 0x24
 };
 
+struct PreloadFields
+{
+    StageKind st_kind;          // 0x18, checked @ 800748ec. some files are gated behind this, e.g. rider files are loaded when this is not set to 59 (800748f4)
+    int x1c;                    // 0x1c, checked @ 800748e0
+    int x20;                    // 0x20, -1 to disable entirely? 800748d8
+    int is_cache_alloc1;        // 0x24, alloc id 2001, not sure what uses this
+    int is_cache_alloc2;        // 0x28, alloc id 2002, not sure what uses this
+    u8 x30[0x80 - 0x2c];        // 0x3c
+};
+
 struct PreloadTable
 {
     int x0;                     // 0x0
@@ -163,12 +173,7 @@ struct PreloadTable
     int is_cache_menus;         // 0xc, checked @ 80074908 and will cache game menus flagged in the stc_preload_menu_files array
     int x10;                    // 0x10
     int update_num;             // 0x14, used to know how up to date the cache is. incremented when Preload::heap_kind != MinorSceneDesc::heap_kind OR when calling Preload_Invalidate
-    StageKind st_kind;          // 0x18, checked @ 800748ec. some files are gated behind this, e.g. rider files are loaded when this is not set to 59 (800748f4)
-    int x1c;                    // 0x1c, checked @ 800748e0
-    int x20;                    // 0x20, -1 to disable entirely? 800748d8
-    int is_cache_alloc1;        // 0x24, alloc id 2001, not sure what uses this
-    int is_cache_alloc2;        // 0x28, alloc id 2002, not sure what uses this
-    u8 x30[0x80 - 0x2c];        // 0x2c,
+    PreloadFields fields;       // 0x18,
 };
 
 struct Preload
